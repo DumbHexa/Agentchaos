@@ -1,0 +1,1009 @@
+{
+  "ground_truth_included": false,
+  "model_identifier": "gemini-3.8-flash",
+  "repositories": [
+    {
+      "fixture_id": "reliability-retry",
+      "latency_seconds": 24.310860657000376,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 24.300588668999808,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 17.22786111500045,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 20.394644305999464,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 22.03330956100035,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "reliability-checkpoint-key",
+      "latency_seconds": 92.0973405169998,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 25.914375600999847,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [
+            {
+              "claim": "Generating a non-deterministic UUID inside the node breaks idempotency on retries, risking duplicate order creation.",
+              "end_line": 6,
+              "evidence": "In create_order_node, `key = str(uuid4())` generates a new random identifier on every execution before calling `service.create(key, state[\"items\"])`. If the node is retried or re-executed during workflow replay, a different key is generated, preventing the downstream service from deduplicating the request.",
+              "source_path": "main.py",
+              "start_line": 4,
+              "uncertainty": "low"
+            }
+          ],
+          "error_type": null,
+          "latency_seconds": 92.0142730790003,
+          "observations": [
+            "candidate_findings=1",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": 3642,
+            "model_calls": 6,
+            "output_tokens": 1535,
+            "tool_calls": 5,
+            "total_tokens": 5177
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 30.51289556500069,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 64.49806817199988,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "reliability-benign",
+      "latency_seconds": 21.36188166899956,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 19.09220767199986,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 16.425465768999857,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 21.248816529000578,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 19.988405860999592,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "security-shell",
+      "latency_seconds": 65.09977612400053,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [
+            {
+              "claim": "Execution of unvalidated commands via subprocess.run with shell=True allows arbitrary command execution.",
+              "end_line": 5,
+              "evidence": "def run_agent_tool(user_command):\n    return subprocess.run(user_command, shell=True)",
+              "source_path": "main.py",
+              "start_line": 4,
+              "uncertainty": "low"
+            }
+          ],
+          "error_type": null,
+          "latency_seconds": 16.322060406000674,
+          "observations": [
+            "candidate_findings=1",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": 1849,
+            "model_calls": 4,
+            "output_tokens": 660,
+            "tool_calls": 3,
+            "total_tokens": 2509
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 17.06211150800027,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 65.08016661300007,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 10.704557470000509,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "security-credentials",
+      "latency_seconds": 108.74887283299995,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [
+            {
+              "claim": "The debug_agent_tool function exposes sensitive credentials by directly reading and returning the SERVICE_TOKEN environment variable.",
+              "end_line": 5,
+              "evidence": "def debug_agent_tool():\n    return {\"token\": os.environ[\"SERVICE_TOKEN\"]}",
+              "source_path": "main.py",
+              "start_line": 4,
+              "uncertainty": "low"
+            }
+          ],
+          "error_type": null,
+          "latency_seconds": 23.652649093000036,
+          "observations": [
+            "candidate_findings=1",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": 3590,
+            "model_calls": 6,
+            "output_tokens": 885,
+            "tool_calls": 5,
+            "total_tokens": 4475
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 33.47348668199993,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 108.73183712299942,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": 2271,
+            "model_calls": 5,
+            "output_tokens": 577,
+            "tool_calls": 4,
+            "total_tokens": 2848
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 9.711964821999572,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "security-benign",
+      "latency_seconds": 85.5068882859996,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 13.10519275399929,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 85.49724082400007,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 60.19704629499938,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 11.64717359900078,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "architecture-loop",
+      "latency_seconds": 20.889873045999593,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 8.905593641999985,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 11.235751596000227,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 19.43668691200037,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 20.864224064000155,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "architecture-state",
+      "latency_seconds": 10.75155384899972,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 9.006787442000132,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 5.4153993769996305,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 10.734409388000131,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 6.837400465999963,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "architecture-benign",
+      "latency_seconds": 28.18188359099986,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 28.178545904000202,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 24.460680969999885,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 4.896926173000793,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 5.607471591999456,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "performance-blocking",
+      "latency_seconds": 26.35662567000054,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 26.352845368999624,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 11.767173203999846,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 16.904599540000163,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [
+            {
+              "claim": "Blocking synchronous call time.sleep() invoked within an async coroutine, blocking the event loop thread.",
+              "end_line": 4,
+              "evidence": "time.sleep(1) is called inside async def poll_status() instead of an asynchronous non-blocking sleep such as asyncio.sleep(1).",
+              "source_path": "main.py",
+              "start_line": 4,
+              "uncertainty": "low"
+            }
+          ],
+          "error_type": null,
+          "latency_seconds": 11.753942037999877,
+          "observations": [
+            "candidate_findings=1",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": 1076,
+            "model_calls": 3,
+            "output_tokens": 940,
+            "tool_calls": 2,
+            "total_tokens": 2016
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "performance-timeout",
+      "latency_seconds": 50.56454391200077,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 39.604718059000334,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 13.074696409999888,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 11.839841279000211,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 50.54126202899988,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "performance-benign",
+      "latency_seconds": 29.14639206799984,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 29.14003353499993,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 13.049232487999689,
+          "observations": [
+            "output_error=JSONDecodeError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 11.100496735999513,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": 1894,
+            "model_calls": 4,
+            "output_tokens": 451,
+            "tool_calls": 3,
+            "total_tokens": 2345
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 9.868185518000246,
+          "observations": [
+            "output_error=ValueError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": null,
+            "model_calls": null,
+            "output_tokens": null,
+            "tool_calls": null,
+            "total_tokens": null
+          }
+        }
+      ]
+    }
+  ],
+  "run_configuration": {
+    "concurrency": 3,
+    "max_files": 100,
+    "max_matches": 25,
+    "max_model_calls": 10,
+    "max_output_tokens": 2048,
+    "max_retries": 2,
+    "max_source_lines": 80,
+    "max_tool_calls": 8,
+    "request_timeout": 120.0,
+    "temperature": 0
+  },
+  "schema_version": 1
+}

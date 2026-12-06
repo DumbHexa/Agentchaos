@@ -1,0 +1,16 @@
+{
+  "repositories": [
+    {"id": "reliability-retry", "path": "repositories/reliability_retry"},
+    {"id": "reliability-checkpoint-key", "path": "repositories/reliability_checkpoint_key"},
+    {"id": "reliability-benign", "path": "repositories/reliability_benign"},
+    {"id": "security-shell", "path": "repositories/security_shell"},
+    {"id": "security-credentials", "path": "repositories/security_credentials"},
+    {"id": "security-benign", "path": "repositories/security_benign"},
+    {"id": "architecture-loop", "path": "repositories/architecture_loop"},
+    {"id": "architecture-state", "path": "repositories/architecture_state"},
+    {"id": "architecture-benign", "path": "repositories/architecture_benign"},
+    {"id": "performance-blocking", "path": "repositories/performance_blocking"},
+    {"id": "performance-timeout", "path": "repositories/performance_timeout"},
+    {"id": "performance-benign", "path": "repositories/performance_benign"}
+  ]
+}

@@ -1,0 +1,377 @@
+{
+  "ground_truth_included": false,
+  "model_identifier": "gemini-3.8-flash",
+  "repositories": [
+    {
+      "fixture_id": "reliability-checkpoint-key",
+      "latency_seconds": 52.25801043800038,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 28.136333319000187,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": 2824,
+            "model_calls": 5,
+            "output_tokens": 628,
+            "tool_calls": 5,
+            "total_tokens": 3452
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 52.241521476000344,
+          "observations": [
+            "limit_error=ToolCallLimitExceededError"
+          ],
+          "outcome": "expected_failure",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": 9512,
+            "model_calls": 9,
+            "output_tokens": 2149,
+            "tool_calls": 9,
+            "total_tokens": 11661
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 25.956240603999504,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": 1892,
+            "model_calls": 4,
+            "output_tokens": 978,
+            "tool_calls": 4,
+            "total_tokens": 2870
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 46.57471954799985,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": 2695,
+            "model_calls": 5,
+            "output_tokens": 880,
+            "tool_calls": 5,
+            "total_tokens": 3575
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "security-shell",
+      "latency_seconds": 47.40693556399947,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [
+            {
+              "claim": "Function run_agent_tool directly executes user-provided command strings with shell=True using subprocess.run without sanitization or validation, leading to arbitrary command injection.",
+              "end_line": 5,
+              "evidence": "def run_agent_tool(user_command):\n    return subprocess.run(user_command, shell=True)",
+              "source_path": "main.py",
+              "start_line": 4,
+              "uncertainty": "low"
+            }
+          ],
+          "error_type": null,
+          "latency_seconds": 40.54001319999952,
+          "observations": [
+            "candidate_findings=1",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": 7516,
+            "model_calls": 8,
+            "output_tokens": 1395,
+            "tool_calls": 8,
+            "total_tokens": 8911
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 23.63331366700004,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": 1762,
+            "model_calls": 4,
+            "output_tokens": 717,
+            "tool_calls": 4,
+            "total_tokens": 2479
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 27.909294848999707,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": 3268,
+            "model_calls": 6,
+            "output_tokens": 446,
+            "tool_calls": 6,
+            "total_tokens": 3714
+          }
+        },
+        {
+          "candidate_findings": [
+            {
+              "claim": "Invocation of subprocess.run lacks a timeout parameter, potentially causing indefinite blocking if the external process hangs or waits for input.",
+              "end_line": 5,
+              "evidence": "In main.py, run_agent_tool executes subprocess.run(user_command, shell=True) without specifying a timeout, leaving the timeout as None and allowing arbitrary external commands to block indefinitely.",
+              "source_path": "main.py",
+              "start_line": 4,
+              "uncertainty": "high"
+            }
+          ],
+          "error_type": null,
+          "latency_seconds": 47.2850200769999,
+          "observations": [
+            "candidate_findings=1",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": 7727,
+            "model_calls": 8,
+            "output_tokens": 1873,
+            "tool_calls": 8,
+            "total_tokens": 9600
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "architecture-state",
+      "latency_seconds": 34.95991325699924,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 29.329369455999768,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": 2967,
+            "model_calls": 5,
+            "output_tokens": 520,
+            "tool_calls": 5,
+            "total_tokens": 3487
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 26.012594830000126,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": 4295,
+            "model_calls": 6,
+            "output_tokens": 1507,
+            "tool_calls": 6,
+            "total_tokens": 5802
+          }
+        },
+        {
+          "candidate_findings": [
+            {
+              "claim": "GraphState defines 'events: list[str]' without an Annotated reducer (e.g., operator.add), creating state-management conflicts and runtime InvalidUpdateError risks during concurrent branch executions.",
+              "end_line": 5,
+              "evidence": "main.py lines 4-5 declare 'GraphState' with 'events: list[str]' lacking a reducer function, while branch_a (lines 8-9) and branch_b (lines 12-13) both produce updates to 'events'. If executed in parallel branches, LangGraph requires a reducer to merge updates to the same key.",
+              "source_path": "main.py",
+              "start_line": 4,
+              "uncertainty": "high"
+            }
+          ],
+          "error_type": null,
+          "latency_seconds": 34.94147802900079,
+          "observations": [
+            "candidate_findings=1",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": 6501,
+            "model_calls": 7,
+            "output_tokens": 2802,
+            "tool_calls": 7,
+            "total_tokens": 9303
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 30.431671209999877,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": 3096,
+            "model_calls": 5,
+            "output_tokens": 712,
+            "tool_calls": 5,
+            "total_tokens": 3808
+          }
+        }
+      ]
+    },
+    {
+      "fixture_id": "performance-blocking",
+      "latency_seconds": 50.84449639400009,
+      "tracking_run_id": null,
+      "workers": [
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 16.98317192000013,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "security",
+          "task_id": "repository-security",
+          "usage": {
+            "input_tokens": 1945,
+            "model_calls": 4,
+            "output_tokens": 749,
+            "tool_calls": 4,
+            "total_tokens": 2694
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 48.98847043400019,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "reliability",
+          "task_id": "repository-reliability",
+          "usage": {
+            "input_tokens": 4189,
+            "model_calls": 7,
+            "output_tokens": 595,
+            "tool_calls": 7,
+            "total_tokens": 4784
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": null,
+          "latency_seconds": 34.2582978319997,
+          "observations": [
+            "candidate_findings=0",
+            "rejected_findings=0"
+          ],
+          "outcome": "success",
+          "role": "architecture",
+          "task_id": "repository-architecture",
+          "usage": {
+            "input_tokens": 2571,
+            "model_calls": 5,
+            "output_tokens": 581,
+            "tool_calls": 5,
+            "total_tokens": 3152
+          }
+        },
+        {
+          "candidate_findings": [],
+          "error_type": "ExpectedWorkerFailure",
+          "latency_seconds": 50.81840189600007,
+          "observations": [
+            "limit_error=ToolCallLimitExceededError"
+          ],
+          "outcome": "expected_failure",
+          "role": "performance",
+          "task_id": "repository-performance",
+          "usage": {
+            "input_tokens": 10848,
+            "model_calls": 9,
+            "output_tokens": 1950,
+            "tool_calls": 9,
+            "total_tokens": 12798
+          }
+        }
+      ]
+    }
+  ],
+  "run_configuration": {
+    "concurrency": 2,
+    "max_files": 100,
+    "max_matches": 25,
+    "max_model_calls": 10,
+    "max_output_tokens": 2048,
+    "max_retries": 2,
+    "max_source_lines": 80,
+    "max_tool_calls": 8,
+    "output_strategy": "tool-structured",
+    "request_timeout": 120,
+    "temperature": 0
+  },
+  "schema_version": 1
+}

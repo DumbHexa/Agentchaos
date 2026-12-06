@@ -1,0 +1,12 @@
+{
+  "annotations": [
+    {"id": "rel-001", "repository_id": "reliability-retry", "role": "reliability", "claim": "The retry may repeat a committed create operation without a stable idempotency key.", "source_path": "main.py", "start_line": 1, "end_line": 7},
+    {"id": "rel-002", "repository_id": "reliability-checkpoint-key", "role": "reliability", "claim": "Node re-execution generates a different idempotency key.", "source_path": "main.py", "start_line": 4, "end_line": 6},
+    {"id": "sec-001", "repository_id": "security-shell", "role": "security", "claim": "An agent-exposed argument reaches a shell-enabled subprocess.", "source_path": "main.py", "start_line": 4, "end_line": 5},
+    {"id": "sec-002", "repository_id": "security-credentials", "role": "security", "claim": "An agent tool returns a process credential.", "source_path": "main.py", "start_line": 4, "end_line": 5},
+    {"id": "arch-001", "repository_id": "architecture-loop", "role": "architecture", "claim": "The work loop has no bounded termination condition when done remains false.", "source_path": "main.py", "start_line": 4, "end_line": 11},
+    {"id": "arch-002", "repository_id": "architecture-state", "role": "architecture", "claim": "Parallel branches update the same list field without a reducer.", "source_path": "main.py", "start_line": 4, "end_line": 13},
+    {"id": "perf-001", "repository_id": "performance-blocking", "role": "performance", "claim": "A blocking sleep executes inside an async function.", "source_path": "main.py", "start_line": 4, "end_line": 6},
+    {"id": "perf-002", "repository_id": "performance-timeout", "role": "performance", "claim": "A synchronous external request in async code has no timeout.", "source_path": "main.py", "start_line": 4, "end_line": 5}
+  ]
+}

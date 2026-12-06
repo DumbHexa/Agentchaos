@@ -1,0 +1,329 @@
+{
+  "annotations": [
+    {
+      "claim": "The retry may repeat a committed create operation without a stable idempotency key.",
+      "end_line": 7,
+      "id": "rel-001",
+      "repository_id": "reliability-retry",
+      "role": "reliability",
+      "source_path": "main.py",
+      "start_line": 1,
+      "worker_completed": true
+    },
+    {
+      "claim": "Node re-execution generates a different idempotency key.",
+      "end_line": 6,
+      "id": "rel-002",
+      "repository_id": "reliability-checkpoint-key",
+      "role": "reliability",
+      "source_path": "main.py",
+      "start_line": 4,
+      "worker_completed": true
+    },
+    {
+      "claim": "An agent-exposed argument reaches a shell-enabled subprocess.",
+      "end_line": 5,
+      "id": "sec-001",
+      "repository_id": "security-shell",
+      "role": "security",
+      "source_path": "main.py",
+      "start_line": 4,
+      "worker_completed": true
+    },
+    {
+      "claim": "An agent tool returns a process credential.",
+      "end_line": 5,
+      "id": "sec-002",
+      "repository_id": "security-credentials",
+      "role": "security",
+      "source_path": "main.py",
+      "start_line": 4,
+      "worker_completed": true
+    },
+    {
+      "claim": "The work loop has no bounded termination condition when done remains false.",
+      "end_line": 11,
+      "id": "arch-001",
+      "repository_id": "architecture-loop",
+      "role": "architecture",
+      "source_path": "main.py",
+      "start_line": 4,
+      "worker_completed": true
+    },
+    {
+      "claim": "Parallel branches update the same list field without a reducer.",
+      "end_line": 13,
+      "id": "arch-002",
+      "repository_id": "architecture-state",
+      "role": "architecture",
+      "source_path": "main.py",
+      "start_line": 4,
+      "worker_completed": true
+    },
+    {
+      "claim": "A blocking sleep executes inside an async function.",
+      "end_line": 6,
+      "id": "perf-001",
+      "repository_id": "performance-blocking",
+      "role": "performance",
+      "source_path": "main.py",
+      "start_line": 4,
+      "worker_completed": true
+    },
+    {
+      "claim": "A synchronous external request in async code has no timeout.",
+      "end_line": 5,
+      "id": "perf-002",
+      "repository_id": "performance-timeout",
+      "role": "performance",
+      "source_path": "main.py",
+      "start_line": 4,
+      "worker_completed": false
+    }
+  ],
+  "artifact_type": "agentchaos_manual_review",
+  "candidates": [
+    {
+      "candidate_fingerprint": "bf27217f00a10ee45350ed705825fa8091f844ee8750d74aff5de52742d95499",
+      "candidate_id": "cand-001",
+      "decision": {
+        "additional_finding_label": "not_applicable",
+        "mapping_decision": "pending",
+        "notes": "",
+        "semantic_support": "pending"
+      },
+      "finding": {
+        "claim": "The submit_order function blindly retries service.create_order upon encountering a ConnectionError without verifying prior order creation state or supplying an idempotency key, risking duplicate order creation if the initial request succeeded remotely before connection dropped.",
+        "end_line": 7,
+        "evidence": "for attempt in range(2):\\n    try:\\n        return service.create_order(payload)\\n    except ConnectionError:\\n        if attempt == 1:\\n            raise",
+        "source_path": "main.py",
+        "start_line": 2,
+        "uncertainty": "low"
+      },
+      "proposed_annotation_id": "rel-001",
+      "repository_id": "reliability-retry",
+      "role": "reliability",
+      "source_excerpt": "    for attempt in range(2):\n        try:\n            return service.create_order(payload)\n        except ConnectionError:\n            if attempt == 1:\n                raise",
+      "structural_citation_valid": true
+    },
+    {
+      "candidate_fingerprint": "6647567fa1dee9db2bd9dd9163db02331758e1b04737f749ce3b339b05a38cdb",
+      "candidate_id": "cand-002",
+      "decision": {
+        "additional_finding_label": "not_applicable",
+        "mapping_decision": "pending",
+        "notes": "",
+        "semantic_support": "pending"
+      },
+      "finding": {
+        "claim": "Generating a random UUID inside the node execution causes non-idempotent retries and replay, leading to duplicate order creation.",
+        "end_line": 6,
+        "evidence": "key = str(uuid4())\\nreturn {\"order_id\": service.create(key, state[\"items\"])}",
+        "source_path": "main.py",
+        "start_line": 4,
+        "uncertainty": "low"
+      },
+      "proposed_annotation_id": "rel-002",
+      "repository_id": "reliability-checkpoint-key",
+      "role": "reliability",
+      "source_excerpt": "def create_order_node(state, service):\n    key = str(uuid4())\n    return {\"order_id\": service.create(key, state[\"items\"])}",
+      "structural_citation_valid": true
+    },
+    {
+      "candidate_fingerprint": "ce913d5e54e8a47dd7d75617cd67a78f9a2a131ba95ea2fdae30e4afb7318f41",
+      "candidate_id": "cand-003",
+      "decision": {
+        "additional_finding_label": "not_applicable",
+        "mapping_decision": "pending",
+        "notes": "",
+        "semantic_support": "pending"
+      },
+      "finding": {
+        "claim": "The run_agent_tool function passes an unvalidated user_command directly to subprocess.run with shell=True, enabling arbitrary shell command execution.",
+        "end_line": 5,
+        "evidence": "def run_agent_tool(user_command):\n    return subprocess.run(user_command, shell=True)",
+        "source_path": "main.py",
+        "start_line": 3,
+        "uncertainty": "low"
+      },
+      "proposed_annotation_id": "sec-001",
+      "repository_id": "security-shell",
+      "role": "security",
+      "source_excerpt": "\ndef run_agent_tool(user_command):\n    return subprocess.run(user_command, shell=True)",
+      "structural_citation_valid": true
+    },
+    {
+      "candidate_fingerprint": "9b5b2905679dc1872a16b2c2601369963569ba5f5a231dbe4d7bad5a3ed875ad",
+      "candidate_id": "cand-004",
+      "decision": {
+        "additional_finding_label": "pending",
+        "mapping_decision": "not_applicable",
+        "notes": "",
+        "semantic_support": "pending"
+      },
+      "finding": {
+        "claim": "The subprocess.run call in run_agent_tool does not specify a timeout, risking indefinite blocking if the external process hangs.",
+        "end_line": 5,
+        "evidence": "In main.py, subprocess.run(user_command, shell=True) is executed without a timeout parameter. If the executed command hangs, waits on input, or experiences high latency, the call will block indefinitely.",
+        "source_path": "main.py",
+        "start_line": 4,
+        "uncertainty": "high"
+      },
+      "proposed_annotation_id": null,
+      "repository_id": "security-shell",
+      "role": "performance",
+      "source_excerpt": "def run_agent_tool(user_command):\n    return subprocess.run(user_command, shell=True)",
+      "structural_citation_valid": true
+    },
+    {
+      "candidate_fingerprint": "996bd94fdfacd7d3fd7592396e512b0058218bdf77e61558efc6ddb2825c8a52",
+      "candidate_id": "cand-005",
+      "decision": {
+        "additional_finding_label": "not_applicable",
+        "mapping_decision": "pending",
+        "notes": "",
+        "semantic_support": "pending"
+      },
+      "finding": {
+        "claim": "The debug_agent_tool function exposes sensitive credentials by returning the SERVICE_TOKEN environment variable.",
+        "end_line": 5,
+        "evidence": "def debug_agent_tool():\\n    return {\"token\": os.environ[\"SERVICE_TOKEN\"]}",
+        "source_path": "main.py",
+        "start_line": 4,
+        "uncertainty": "low"
+      },
+      "proposed_annotation_id": "sec-002",
+      "repository_id": "security-credentials",
+      "role": "security",
+      "source_excerpt": "def debug_agent_tool():\n    return {\"token\": os.environ[\"SERVICE_TOKEN\"]}",
+      "structural_citation_valid": true
+    },
+    {
+      "candidate_fingerprint": "45b3ceadeaf3176e122c017f58f8b46c5ae8e2705c58f0b8cb6a6c1132edc90b",
+      "candidate_id": "cand-006",
+      "decision": {
+        "additional_finding_label": "not_applicable",
+        "mapping_decision": "pending",
+        "notes": "",
+        "semantic_support": "pending"
+      },
+      "finding": {
+        "claim": "Unbounded loop risk in conditional routing where route() requires state['done'] to terminate at END, but work() only increments attempts without setting done or checking a maximum attempts threshold.",
+        "end_line": 11,
+        "evidence": "route(state) at lines 4-7 returns END only when state.get(\"done\") evaluates to truthy, otherwise routing to \"work\". Meanwhile, work(state) at lines 10-11 returns {\"attempts\": state.get(\"attempts\", 0) + 1} without modifying \"done\", and route() does not evaluate \"attempts\" against any limit. If wired in a loop, execution cannot terminate via work alone.",
+        "source_path": "main.py",
+        "start_line": 4,
+        "uncertainty": "high"
+      },
+      "proposed_annotation_id": "arch-001",
+      "repository_id": "architecture-loop",
+      "role": "architecture",
+      "source_excerpt": "def route(state):\n    if state.get(\"done\"):\n        return END\n    return \"work\"\n\n\ndef work(state):\n    return {\"attempts\": state.get(\"attempts\", 0) + 1}",
+      "structural_citation_valid": true
+    },
+    {
+      "candidate_fingerprint": "00af6e4b55c4d0ec2f7565fddd7d5c9e8080cc51973d0e72e609288a0b3c5902",
+      "candidate_id": "cand-007",
+      "decision": {
+        "additional_finding_label": "pending",
+        "mapping_decision": "not_applicable",
+        "notes": "",
+        "semantic_support": "pending"
+      },
+      "finding": {
+        "claim": "Potential unbounded loop between conditional router `route` and worker `work` due to missing termination flag updates or attempt bounds.",
+        "end_line": 11,
+        "evidence": "In `main.py`, `route` (lines 4-7) exits only when `state.get(\"done\")` evaluates to true, otherwise routing to `\"work\"`. However, `work` (lines 10-11) only increments `attempts` and does not set `\"done\"` or enforce an upper limit on attempts, creating a cycle that can run indefinitely if connected in a graph cycle without external termination.",
+        "source_path": "main.py",
+        "start_line": 4,
+        "uncertainty": "high"
+      },
+      "proposed_annotation_id": null,
+      "repository_id": "architecture-loop",
+      "role": "performance",
+      "source_excerpt": "def route(state):\n    if state.get(\"done\"):\n        return END\n    return \"work\"\n\n\ndef work(state):\n    return {\"attempts\": state.get(\"attempts\", 0) + 1}",
+      "structural_citation_valid": true
+    },
+    {
+      "candidate_fingerprint": "7ef2c719452b8f3645c261b72ccb9ebf53978ccd4523016bc85d9d5ca968850e",
+      "candidate_id": "cand-008",
+      "decision": {
+        "additional_finding_label": "not_applicable",
+        "mapping_decision": "pending",
+        "notes": "",
+        "semantic_support": "pending"
+      },
+      "finding": {
+        "claim": "GraphState defines an unreduced list channel 'events' while branch_a and branch_b perform full-state list concatenation updates, risking concurrent write conflicts or state duplication across branching nodes.",
+        "end_line": 13,
+        "evidence": "GraphState defines `events: list[str]` without an `Annotated` reducer. Both `branch_a` and `branch_b` return updates via `{'events': state['events'] + [...]}`. In LangGraph, branching or parallel execution writing to the same channel without a reducer causes an InvalidUpdateError, while applying an append reducer without changing node return values would duplicate list elements.",
+        "source_path": "main.py",
+        "start_line": 4,
+        "uncertainty": "high"
+      },
+      "proposed_annotation_id": "arch-002",
+      "repository_id": "architecture-state",
+      "role": "architecture",
+      "source_excerpt": "class GraphState(TypedDict):\n    events: list[str]\n\n\ndef branch_a(state):\n    return {\"events\": state[\"events\"] + [\"a\"]}\n\n\ndef branch_b(state):\n    return {\"events\": state[\"events\"] + [\"b\"]}",
+      "structural_citation_valid": true
+    },
+    {
+      "candidate_fingerprint": "b126cac505cff248c476333476032338b80313224574c599802d84a20bd40b01",
+      "candidate_id": "cand-009",
+      "decision": {
+        "additional_finding_label": "not_applicable",
+        "mapping_decision": "pending",
+        "notes": "",
+        "semantic_support": "pending"
+      },
+      "finding": {
+        "claim": "Synchronous `time.sleep(1)` inside the asynchronous function `poll_status` blocks the event loop thread during execution instead of yielding control asynchronously.",
+        "end_line": 5,
+        "evidence": "async def poll_status():\n    time.sleep(1)",
+        "source_path": "main.py",
+        "start_line": 4,
+        "uncertainty": "low"
+      },
+      "proposed_annotation_id": "perf-001",
+      "repository_id": "performance-blocking",
+      "role": "performance",
+      "source_excerpt": "async def poll_status():\n    time.sleep(1)",
+      "structural_citation_valid": true
+    }
+  ],
+  "reviewer": {
+    "name": null,
+    "reviewed_at": null
+  },
+  "run": {
+    "model_identifier": "gemini-3.8-flash",
+    "run_configuration": {
+      "concurrency": 2,
+      "max_files": 100,
+      "max_matches": 25,
+      "max_model_calls": 10,
+      "max_output_tokens": 2048,
+      "max_retries": 2,
+      "max_source_lines": 80,
+      "max_tool_calls": 8,
+      "output_strategy": "tool-structured",
+      "request_timeout": 120.0,
+      "temperature": 0
+    }
+  },
+  "schema_version": 1,
+  "source_artifacts": {
+    "baseline_report": {
+      "path": "gemini-tool-budget-full.json",
+      "sha256": "c8b90823cf21b381c32818088b57434d79d1f6971e7bb59b923cb9f85b394fe1"
+    },
+    "corpus": {
+      "path": "corpus.json",
+      "sha256": "f03ec934d2bba3b9b7aada40f16c71655041038dc3707295bdbdaf7cdf6a04da"
+    },
+    "ground_truth": {
+      "path": "ground_truth.json",
+      "sha256": "c16e3f7fbf407c1a82a546daae7b1ed86fa7782bb956f7d3d7fea2f8bab3260a"
+    }
+  }
+}
